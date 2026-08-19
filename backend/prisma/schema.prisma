@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum QuoteStatus {
+  DRAFT
+  SENT
+  VIEWED
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+model User {
+  id           String        @id @default(uuid())
+  companyName  String
+  logoUrl      String?
+  email        String        @unique
+  phone        String?
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  clients      Client[]
+  catalogItems CatalogItem[]
+  quotes       Quote[]
+
+  @@map("users")
+}
+
+model Client {
+  id       String  @id @default(uuid())
+  name     String
+  email    String?
+  whatsapp String?
+  userId   String
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quotes   Quote[]
+
+  @@index([userId])
+  @@map("clients")
+}
+
+model CatalogItem {
+  id           String  @id @default(uuid())
+  name         String
+  defaultPrice Decimal @db.Decimal(12, 2)
+  userId       String
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("catalog_items")
+}
+
+model Quote {
+  id                 String      @id @default(uuid())
+  publicHash         String      @unique
+  status              QuoteStatus @default(DRAFT)
+  discountPercentage Decimal     @default(0) @db.Decimal(5, 2)
+  totalAmount        Decimal     @db.Decimal(12, 2)
+  expiresAt          DateTime
+  viewedAt           DateTime?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  userId   String
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clientId String
+  client   Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  items    QuoteItem[]
+
+  @@index([userId])
+  @@index([publicHash])
+  @@map("quotes")
+}
+
+model QuoteItem {
+  id        String  @id @default(uuid())
+  quoteId   String
+  quote     Quote   @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  name      String
+  quantity  Int
+  unitPrice Decimal @db.Decimal(12, 2)
+  subtotal  Decimal @db.Decimal(12, 2)
+
+  @@index([quoteId])
+  @@map("quote_items")
+}
