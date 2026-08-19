@@ -86,9 +86,6 @@ Acesse `http://localhost:3000`. Utilize a conta de demonstração (Email: `demo@
 ## 📄 Licença
 Projeto de demonstração (Prova de Conceito). Código aberto, disponível para análise corporativa e adaptação técnica.
 
----
-
-https://github.com/user-attachments/assets/68dcc925-d5b0-4098-84f5-e6f413b12a07
 
 
 
