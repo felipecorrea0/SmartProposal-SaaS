@@ -226,22 +226,6 @@ para `http://localhost:3333/api`.
 
 ---
 
-## 📤 Subindo para o GitHub
-
-```bash
-cd orcapro
-git init
-git add .
-git commit -m "OrçaPro: sistema de propostas comerciais com link web e PDF"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/orcapro.git
-git push -u origin main
-```
-
-O `.gitignore` já está configurado para não subir `node_modules`, `.env`, `.next` e `dist`.
-
----
-
 ## 📄 Licença
 
 Projeto de demonstração livre para uso e adaptação.
